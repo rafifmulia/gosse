@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fiber SSE Example</title>
+</head>
+
+<body>
+    <h1>Client Server-Sent Events</h1>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        // Connect to the SSE endpoint
+        const eventSource = new EventSource('http://localhost:3000/sse');
+
+        // Listen for new messages (events) `event: message`
+        eventSource.onmessage = function (event) {
+            const newParagraph = document.createElement('p');
+            newParagraph.textContent = event.data;
+            output.appendChild(newParagraph);
+        };
+
+        // Listening for custom event type: messaging
+        eventSource.addEventListener('messaging', function (event) {
+            const newParagraph = document.createElement('p');
+            newParagraph.textContent = event.data;
+            output.appendChild(newParagraph);
+        });
+
+        // Handle errors
+        eventSource.onerror = function (err) {
+            console.error("EventSource failed:", err);
+            eventSource.close();
+        };
+    </script>
+</body>
+
+</html>
